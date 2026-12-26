@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Therafix Companion",
+  "version": "1.0.0",
+  "description": "A gentle companion that nudges you when screen time runs high, offers support after heavy searches, and reminds you to check in at night.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "alarms", "notifications", "tabs", "cookies", "scripting"],
+  "host_permissions": [
+    "http://localhost:3100/*",
+    "*://*.youtube.com/*",
+    "*://*.instagram.com/*",
+    "*://*.facebook.com/*",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.reddit.com/*",
+    "*://*.netflix.com/*",
+    "*://*.tiktok.com/*",
+    "*://*.snapchat.com/*",
+    "*://*.google.com/*",
+    "*://*.google.co.in/*",
+    "*://*.bing.com/*",
+    "*://*.duckduckgo.com/*",
+    "*://search.brave.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Therafix Companion",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.instagram.com/*",
+        "*://*.facebook.com/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.reddit.com/*",
+        "*://*.netflix.com/*",
+        "*://*.tiktok.com/*",
+        "*://*.snapchat.com/*",
+        "*://*.google.com/*",
+        "*://*.google.co.in/*",
+        "*://*.bing.com/*",
+        "*://*.duckduckgo.com/*",
+        "*://search.brave.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

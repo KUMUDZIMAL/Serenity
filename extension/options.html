@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Therafix Companion — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="head">
+        <div class="brand">
+          <span class="dot"></span>
+          <div>
+            <h1>Therafix Companion</h1>
+            <p class="sub">Gentle nudges, your rules.</p>
+          </div>
+        </div>
+        <span id="saved" class="saved"></span>
+      </header>
+
+      <section class="panel">
+        <h2>General</h2>
+        <label class="row">
+          <span>Enable companion</span>
+          <input type="checkbox" id="enabled" />
+        </label>
+        <label class="row">
+          <span>Evening check-in time</span>
+          <input type="time" id="nightlyTime" />
+        </label>
+        <label class="row">
+          <span>Language</span>
+          <select id="language">
+            <option value="hinglish">Hinglish</option>
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Screen time</h2>
+        <label class="row">
+          <span>Nudge after (minutes on one stretch)</span>
+          <input type="number" id="screenLimitMinutes" min="15" max="240" step="5" />
+        </label>
+        <label class="row">
+          <span>Daily budget (minutes)</span>
+          <input type="number" id="dailyLimitMinutes" min="30" max="720" step="15" />
+        </label>
+        <div class="domains">
+          <p class="label">Sites to watch</p>
+          <div class="grid">
+            <label><input type="checkbox" data-domain="youtube.com" /> YouTube</label>
+            <label><input type="checkbox" data-domain="instagram.com" /> Instagram</label>
+            <label><input type="checkbox" data-domain="facebook.com" /> Facebook</label>
+            <label><input type="checkbox" data-domain="x.com" /> X</label>
+            <label><input type="checkbox" data-domain="twitter.com" /> Twitter</label>
+            <label><input type="checkbox" data-domain="reddit.com" /> Reddit</label>
+            <label><input type="checkbox" data-domain="netflix.com" /> Netflix</label>
+            <label><input type="checkbox" data-domain="tiktok.com" /> TikTok</label>
+            <label><input type="checkbox" data-domain="snapchat.com" /> Snapchat</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Quiet hours</h2>
+        <div class="row">
+          <span>No nudges between</span>
+          <div class="times">
+            <input type="time" id="quietStart" />
+            <span>and</span>
+            <input type="time" id="quietEnd" />
+          </div>
+        </div>
+        <p class="hint">The evening check-in still runs during quiet hours.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Privacy</h2>
+        <label class="row">
+          <span>Offer support after heavy searches</span>
+          <input type="checkbox" id="concernDetection" />
+        </label>
+        <label class="row">
+          <span>Send search text to the AI</span>
+          <input type="checkbox" id="sendQueryToAI" />
+        </label>
+        <p class="hint">
+          Off by default. When off, searches are scanned on your device only and never leave the
+          browser. Turning this on lets the companion respond with more personal support.
+        </p>
+        <label class="row">
+          <span>Let the companion remember journals and plans</span>
+          <input type="checkbox" id="useJournalMemory" />
+        </label>
+      </section>
+
+      <footer class="foot">
+        <button id="save" class="primary">Save settings</button>
+        <button id="open" class="secondary">Open Therafix</button>
+        <p id="status" class="status"></p>
+      </footer>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

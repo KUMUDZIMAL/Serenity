@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Therafix Companion</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="head">
+        <div class="brand">
+          <span class="dot"></span>
+          <div>
+            <h1>Therafix</h1>
+            <p class="sub">Companion</p>
+          </div>
+        </div>
+        <button id="refresh" class="ghost" title="Refresh">&#8635;</button>
+      </header>
+
+      <section class="stats">
+        <div class="stat">
+          <span class="label">Screen today</span>
+          <strong id="screen">—</strong>
+        </div>
+        <div class="chips">
+          <span id="mood" class="chip">Mood ?</span>
+          <span id="wellness" class="chip">Sleep ?</span>
+        </div>
+      </section>
+
+      <section class="toggles">
+        <label class="row">
+          <span>Companion nudges</span>
+          <input type="checkbox" id="enabled" />
+        </label>
+        <label class="row">
+          <span>Heavy-search support</span>
+          <input type="checkbox" id="concernDetection" />
+        </label>
+        <label class="row">
+          <span>Send search text to AI</span>
+          <input type="checkbox" id="sendQueryToAI" />
+        </label>
+        <p class="hint">Off by default. When off, searches are scanned on your device only.</p>
+      </section>
+
+      <section id="reflection" class="reflection hidden">
+        <h2 id="reflectionHeadline"></h2>
+        <p id="reflectionSummary"></p>
+      </section>
+
+      <footer class="actions">
+        <button id="open" class="primary">Open Therafix</button>
+        <button id="settings" class="secondary">Settings</button>
+      </footer>
+      <button id="test" class="secondary wide">Test support card on this page</button>
+      <button id="previewNightly" class="secondary wide">Preview evening reminder</button>
+      <p id="status" class="status"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
