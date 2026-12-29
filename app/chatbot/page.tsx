@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, FormEvent, ChangeEvent, ReactNode } from "react";
-import { Send } from "lucide-react";
+import { Send, Mic, Square, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -82,11 +82,24 @@ const CardFooter: React.FC<CardFooterProps> = ({ children, className }) => (
   </div>
 );
 
+function formatTime(total: number): string {
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
 export default function ChatbotPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [isTranscribing, setIsTranscribing] = useState(false);
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [voiceError, setVoiceError] = useState("");
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const timerRef = useRef<number | null>(null);
 
   const scrollToBottom = (): void => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -94,11 +107,23 @@ export default function ChatbotPage() {
 
   useEffect(scrollToBottom, [messages]);
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
-    e.preventDefault();
-    if (!input.trim()) return;
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearInterval(timerRef.current);
+      const recorder = recorderRef.current;
+      if (recorder && recorder.state !== "inactive") {
+        recorder.onstop = null;
+        recorder.stream.getTracks().forEach((track) => track.stop());
+        recorder.stop();
+      }
+    };
+  }, []);
 
-    const userMessage: Message = { role: "user", content: input };
+  const sendMessage = async (text: string): Promise<void> => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+
+    const userMessage: Message = { role: "user", content: trimmed };
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setIsLoading(true);
@@ -110,7 +135,7 @@ export default function ChatbotPage() {
           "Content-Type": "application/json",
         },
         credentials:"include",
-        body: JSON.stringify({ message: input }),
+        body: JSON.stringify({ message: trimmed }),
       });
 
       const reader = response.body?.getReader();
@@ -149,6 +174,84 @@ export default function ChatbotPage() {
       console.error("Error:", error);
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
+    e.preventDefault();
+    await sendMessage(input);
+  };
+
+  const transcribeRecording = async (blob: Blob): Promise<void> => {
+    setIsTranscribing(true);
+    setVoiceError("");
+    try {
+      const form = new FormData();
+      form.append("audio", blob, "chat.webm");
+      form.append("language", "auto");
+      const res = await fetch("/api/chatbot/transcribe", {
+        method: "POST",
+        body: form,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not transcribe the recording.");
+      const transcript = String(data.transcript || "").trim();
+      if (!transcript) {
+        setVoiceError("We could not hear any words. Try speaking a little closer to the mic.");
+        return;
+      }
+      await sendMessage(transcript);
+    } catch (err) {
+      setVoiceError(err instanceof Error ? err.message : "Could not transcribe the recording.");
+    } finally {
+      setIsTranscribing(false);
+    }
+  };
+
+  const startRecording = async (): Promise<void> => {
+    setVoiceError("");
+    if (isLoading || isTranscribing) return;
+    if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setVoiceError("Your browser does not support voice recording.");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mimeType = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : undefined;
+      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      chunksRef.current = [];
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) chunksRef.current.push(event.data);
+      };
+      recorder.onstop = () => {
+        stream.getTracks().forEach((track) => track.stop());
+        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
+        if (blob.size === 0) {
+          setVoiceError("Nothing was recorded. Please try again.");
+          return;
+        }
+        void transcribeRecording(blob);
+      };
+      recorder.start();
+      recorderRef.current = recorder;
+      setIsRecording(true);
+      setRecordingSeconds(0);
+      timerRef.current = window.setInterval(() => setRecordingSeconds((value) => value + 1), 1000);
+    } catch {
+      setVoiceError("Microphone access is blocked. Allow it in your browser settings and try again.");
+    }
+  };
+
+  const stopRecording = (): void => {
+    if (timerRef.current) {
+      window.clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    setIsRecording(false);
+    const recorder = recorderRef.current;
+    recorderRef.current = null;
+    if (recorder && recorder.state !== "inactive") {
+      recorder.stop();
     }
   };
 
@@ -220,25 +323,54 @@ export default function ChatbotPage() {
           <div ref={messagesEndRef} />
         </CardContent>
         <CardFooter>
+          {(isRecording || isTranscribing || voiceError) && (
+            <div className="flex items-center justify-center gap-2 pb-2 text-xs font-outfitRegular">
+              {isRecording && (
+                <>
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-red-500"></span>
+                  <span className="text-slate-600">Recording... {formatTime(recordingSeconds)}</span>
+                </>
+              )}
+              {isTranscribing && (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin text-violet-600" />
+                  <span className="text-slate-600">Transcribing your voice...</span>
+                </>
+              )}
+              {voiceError && <span className="text-red-500">{voiceError}</span>}
+            </div>
+          )}
           <form onSubmit={handleSubmit} className="flex w-full space-x-2">
-            {/* <Button className="flex items-center p-1.5 bg-gray-100 rounded-full hover:bg-gray-200">
-              <i className="fas fa-paperclip"></i>
+            <Button
+              type="button"
+              onClick={isRecording ? stopRecording : startRecording}
+              disabled={isLoading || isTranscribing}
+              aria-label={isRecording ? "Stop recording" : "Record voice message"}
+              title={isRecording ? "Stop recording" : "Record voice message"}
+              className={`rounded-full text-white disabled:opacity-60 ${
+                isRecording ? "bg-red-500 hover:bg-red-600" : "bg-violet-500 hover:bg-violet-600"
+              }`}
+            >
+              {isTranscribing ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : isRecording ? (
+                <Square className="h-5 w-5 fill-current" />
+              ) : (
+                <Mic className="h-5 w-5" />
+              )}
             </Button>
-            <Button className="flex items-center p-1.5 bg-gray-100 rounded-full hover:bg-gray-200">
-              <i className="fas fa-microphone"></i>
-            </Button> */}
             <Input
               type="text"
               value={input}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setInput(e.target.value)
               }
-              placeholder="Type a message..."
+              placeholder={isRecording ? "Listening... tap stop to send" : "Type a message..."}
               className="flex-grow p-3 text-gray-900 bg-white border-gray-300 rounded-full bg-opacity-70 hover:border-gray-400 focus:ring-2 focus:ring-purple-500 font-outfitRegular"
             />
             <Button
               type="submit"
-              disabled={isLoading}
+              disabled={isLoading || isTranscribing}
               className="text-white bg-violet-500 rounded-full hover:bg-violet-600"
             >
               <Send className="w-5 h-5" />
