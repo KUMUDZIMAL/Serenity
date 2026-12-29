@@ -49,34 +49,38 @@ const Navbar = () => {
     }
   };
 
-  const hoverStyle = "onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'rgba(216,169,255,0.50)')} onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}";
+  const navLinks = [
+    { href: "/", label: "Home", primary: true },
+    { href: "/assessment", label: "AI Assessment", primary: true },
+    { href: "/chatbot", label: "ChatBot", primary: true },
+    { href: "/planner", label: "AI Care Planner", primary: false },
+    { href: "/journal", label: "Voice Journal", primary: false },
+    { href: "/calm", label: "Calm Corner", primary: false },
+    { href: "/community", label: "Peer Support", primary: false },
+    { href: "/video-call", label: "Online Consultations", primary: true },
+    { href: "/articles", label: "Articles", primary: true },
+    { href: "/dashboard", label: "User Dashboard", primary: false },
+  ];
+
+  const visibleLinks = isLoggedIn
+    ? navLinks
+    : navLinks.filter((link) => link.primary);
 
   return (
     <div className="rounded-full bg-white">
-      <div className="grid grid-cols-3 items-center">
+      <div className="flex items-center justify-between gap-3 px-2">
         {/* Left: Logo */}
-        <div className="flex justify-start">
+        <div className="flex shrink-0 justify-start">
           <h1 className="text-2xl font-bold font-outfitRegular pl-1">LOGO</h1>
         </div>
 
         {/* Center: Nav links */}
-        <div className="flex justify-center gap-5 relative z-20 pointer-events-auto">
-          {[
-            { href: "/", label: "Home" },
-            { href: "/assessment", label: "AI Assessment" },
-            { href: "/chatbot", label: "ChatBot" },
-            { href: "/planner", label: "AI Care Planner" },
-            { href: "/journal", label: "Voice Journal" },
-            { href: "/calm", label: "Calm Corner" },
-            { href: "/community", label: "Peer Support" },
-            { href: "/video-call", label: " Online Consultations" },
-            { href: "/articles", label: "Articles" },
-            { href: "/dashboard", label: "User Dashboard" },
-          ].map((link) => (
+        <div className={`flex min-w-0 flex-1 flex-wrap items-center justify-center ${isLoggedIn ? "gap-x-2" : "gap-x-4"} gap-y-1 relative z-20 pointer-events-auto`}>
+          {visibleLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-outfitRegular px-4 py-2 rounded-full text-gray-700 hover:text-black whitespace-nowrap transition-colors duration-200"
+              className={`${isLoggedIn ? "text-sm px-2" : "text-base px-3"} font-outfitRegular py-2 rounded-full text-gray-700 hover:text-black whitespace-nowrap transition-colors duration-200`}
               style={{ transition: "all 0.3s", cursor: "pointer" }}
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "rgba(216,169,255,0.50)")}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
@@ -87,7 +91,7 @@ const Navbar = () => {
         </div>
 
         {/* Right: Auth buttons */}
-        <div className="flex justify-end">
+        <div className="flex shrink-0 items-center justify-end">
           {loading ? (
             // Small loader while fetching auth status
             <div className="w-6 h-6 border-2 border-gray-300 border-t-purple-400 rounded-full animate-spin mx-2"></div>
