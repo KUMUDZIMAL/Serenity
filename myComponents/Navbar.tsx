@@ -55,7 +55,7 @@ const Navbar = () => {
     { href: "/chatbot", label: "ChatBot", primary: true },
     { href: "/planner", label: "AI Care Planner", primary: false },
     { href: "/journal", label: "Voice Journal", primary: false },
-    { href: "/calm", label: "Calm Corner", primary: false },
+    { href: "/calm", label: "Calm Corner", primary: true },
     { href: "/community", label: "Peer Support", primary: false },
     { href: "/video-call", label: "Online Consultations", primary: true },
     { href: "/dashboard", label: "User Dashboard", primary: false },
