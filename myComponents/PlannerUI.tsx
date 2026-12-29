@@ -50,7 +50,7 @@ const TOOL_LABELS: Record<string, string> = {
   get_crisis_support: "Fetching crisis support resources",
 };
 
-const SUGGESTIONS = ["Plan my week", "Review my progress", "I'm feeling anxious"];
+const SUGGESTIONS = ["Plan my week", "Review my progress"];
 
 export default function PlannerUI() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
