@@ -17,7 +17,6 @@ This innovation is complemented by an intelligent chatbot, agentic AI care plann
 - **Community Engagement**: Connect with peers in a supportive environment.
 - **Mental Health Journaling**: Secure note-taking for self-reflection and progress tracking.
 - **Personalized Dashboards**: Visual health tracking for users and doctors.
-- **Curated Health Resources**: Trusted NHS articles and up-to-date mental health info.
 - **Agentic AI Care Planner**: LangGraph-powered 7-day care plans grounded in the user's mood, sleep, water, and food logs, with a human-approval interrupt before finalizing.
 - **Voice Journal**: Speech-to-text journaling (Groq Whisper) with entries stored in a shared RAG memory.
 - **Calm Corner**: Guided breathing and grounding space for quick reset.
@@ -127,9 +126,6 @@ See **Load the extension** above.
 
 ### 🤖 AI Assessment
 ![AI Assessment](https://github.com/Abhishek222983101/Serenity/blob/main/components/ui/ai_assessment.png)
-
-### 📚 Articles & Journaling
-![Articles & Journaling](https://github.com/Abhishek222983101/Serenity/blob/main/components/ui/articles_journaling.png)
 
 ### 📊 Dashboard
 ![Dashboard](https://github.com/Abhishek222983101/Serenity/blob/main/components/ui/dashboard.jpeg)

@@ -58,7 +58,6 @@ const Navbar = () => {
     { href: "/calm", label: "Calm Corner", primary: false },
     { href: "/community", label: "Peer Support", primary: false },
     { href: "/video-call", label: "Online Consultations", primary: true },
-    { href: "/articles", label: "Articles", primary: true },
     { href: "/dashboard", label: "User Dashboard", primary: false },
   ];
 

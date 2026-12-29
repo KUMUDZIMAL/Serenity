@@ -83,13 +83,13 @@ const Features = () => {
           style={{ backgroundColor: "rgba(255,182,209,0.65)" }} // Soft Pink
         >
           <h1 className="text-2xl font-bold font-copernicusMedium text-slate-800 text-center pt-4">
-          Articles
+            Calm Corner
           </h1>
           <p className="text-sm font-outfitRegular text-slate-600 justify-center text-center pt-4">
-            Explore mental health articles, guides, and resources curated for your well-being.
+            Take a mindful pause with guided breathing and grounding exercises.
           </p>
           <div className="flex justify-center items-center gap-2 pt-6">
-            <Link href="/articles" className="flex items-center gap-2 text-sm font-outfitRegular font-bold text-slate-600 hover:text-slate-800 transition-colors duration-200">
+            <Link href="/calm" className="flex items-center gap-2 text-sm font-outfitRegular font-bold text-slate-600 hover:text-slate-800 transition-colors duration-200">
               Explore <ArrowDiagonal className="text-slate-600" />
             </Link>
           </div>

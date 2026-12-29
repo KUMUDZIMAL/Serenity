@@ -51,7 +51,7 @@ export default function ProfessionalAccord() {
             Can I access mental health resources for free?
           </AccordionTrigger>
           <AccordionContent className="mt-2 px-6 py-4 rounded-lg font-outfitRegular text-slate-600 bg-white/40 data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down transition-all duration-500 ease-in-out">
-            Yes. We provide a variety of free resources, including articles, guides, and mindfulness exercises, to help you on your mental health journey. Additional services and personalized plans are also available for a fee.
+            Yes. We provide a variety of free resources, including guides and mindfulness exercises, to help you on your mental health journey. Additional services and personalized plans are also available for a fee.
           </AccordionContent>
         </AccordionItem>
       </Accordion>
