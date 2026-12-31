@@ -19,7 +19,7 @@ This innovation is complemented by an intelligent chatbot, agentic AI care plann
 - **Personalized Dashboards**: Visual health tracking for users and doctors.
 - **Agentic AI Care Planner**: LangGraph-powered 7-day care plans grounded in the user's mood, sleep, water, and food logs, with a human-approval interrupt before finalizing.
 - **Voice Journal**: Speech-to-text journaling (Groq Whisper) with entries stored in a shared RAG memory.
-- **Calm Corner**: Guided breathing and grounding space for quick reset.
+- **Calm Corner**: Guided breathing (box 4-4-4-4, 4-7-8, 4-6), 5-4-3-2-1 grounding with typed or voice-recorded notes, TTS meditations, AI-generated calming scripts, mood check-ins, and save-to-Journal support.
 - **Chrome Companion Extension**: Tracks screen time on monitored sites, offers in-page support after concerning searches, sends a nightly check-in reminder, and prepares a weekly reflection.
 
 ---
@@ -54,7 +54,7 @@ Settings (limits, monitored sites, quiet hours, nightly time, language, privacy)
 
 - **AI Care Planner (`/planner`)**: Streams tokens over SSE (`/api/planner`), calls tools for mood (`Analysis`), sleep/water/food (`Analysis2`), and profile data, interrupts for plan approval, and stores the approved plan in RAG memory.
 - **Voice Journal (`/journal`)**: Record audio, transcribe with Groq `whisper-large-v3` (`/api/journal/transcribe`), save entries (`/api/journal`), and ingest them into RAG memory.
-- **Calm Corner (`/calm`)**: Guided breathing and grounding exercises.
+- **Calm Corner (`/calm`)**: Box/4-7-8/4-6 breathing, 5-4-3-2-1 grounding with typed or voice notes (saved to Journal + RAG memory), TTS meditations, AI-generated calm scripts (`/api/calm/generate`), and before/after mood check-ins stored as `CalmSession` rows (`/api/calm/session`).
 - **Rate-limit guard**: Middleware trims conversation history and backs off on Groq 429 / 8k TPM limits, so streaming stays reliable.
 
 ---
@@ -116,6 +116,9 @@ See **Load the extension** above.
 | `GET /api/extension/status` | Today's screen time + mood/wellness logged flags |
 | `POST /api/extension/nudge` | Policy-checked screen/search/nightly nudge (crisis + preview modes) |
 | `GET /api/extension/insight` | Weekly reflection |
+| `POST /api/calm/generate` | AI-generated calm script from how the user feels |
+| `GET/POST /api/calm/session` | Calm session history/stats and mood check-in logging |
+| `POST /api/calm/transcribe` | Voice notes transcription for grounding exercises |
 
 ---
 
